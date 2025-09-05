@@ -1,0 +1,65 @@
+FAZER
+
+
+1.Testar Todo o Site, ver possiveis melhorias.
+2.Ajustar a tela de Finalização de Pedidos 
+
+
+-------------------------------------/////------------------------------------------------
+|                                BANCO DE DADOS                                          |
+------------------------------------/////------------------------------------------------
+burger_db
+
+-- Cria o banco de dados e seleciona-o
+CREATE DATABASE IF NOT EXISTS burger_db;
+USE burger_db;
+
+-- Tabela de categorias (ex.: Tradicional, Vegetariano, Bebidas, Kids)
+CREATE TABLE categorias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE produtos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    foto VARCHAR(255) NOT NULL,
+    id_categoria INT NOT NULL,
+    descricao TEXT NOT NULL,
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id) -- Supondo que a tabela 'categorias' já exista
+);
+
+CREATE TABLE itens_carrinho (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT NOT NULL,
+    quantidade INT DEFAULT 1,
+    session_id VARCHAR(255) NOT NULL,
+    FOREIGN KEY (id_produto) REFERENCES produtos(id)
+);
+
+-------------------------------------/////------------------------------------------------
+|                                   INSERTS                                              |
+------------------------------------/////------------------------------------------------
+
+
+
+-- Inserts para a tabela de categorias
+INSERT INTO categorias (nome) VALUES
+('Tradicional'),
+('Vegetariano'),
+('Bebidas'),
+('Kids');
+
+-- Inserts para a tabela de produtos
+INSERT INTO produtos (nome, preco, foto, id_categoria, descricao) VALUES
+('Texas Burger', 25.50, 'assets/images/burger1.png', 1, 'Pão Brioche, Duplo Smash, Picles, Cebola Roxa, Cheddar'),
+('Veggie Delight', 22.90, 'assets/images/burger2.png', 2, 'Pão Integral, Hambúrguer de Grão de Bico, Alface, Tomate, Vegan Cheese'),
+('Cheddar Bacon', 25.50, 'assets/images/burger3.png', 1, 'Pão de Brioche, Bacon Crocante, Queijo Cheddar, Molho Barbecue'),
+('Crispy Chicken', 26.50, 'assets/images/burger4.png', 1, 'Pão de Brioche, Peito de Frango Empanado, Alface, Maionese'),
+('Texas Double Burger', 29.99, 'assets/images/burger2.png', 1, 'Pão Brioche, Duplo Smash, Queijo Cheddar, Bacon, Molho BBQ'),
+('Texas Smash Burger', 21.99, 'assets/images/burger1.png', 4, 'Pão Brioche, Duplo Smash, Picles, Cebola Caramelizada'),
+('Coca Cola Original', 7.99, 'assets/images/Coca-Cola-Original.png', 3, 'Refrigerante Coca Cola Original'),
+('Coca Cola Zero', 7.99, 'assets/images/Coca-Cola-zero.png', 3, 'Refrigerante Coca Cola Zero'),
+('Fanta Laranja', 21.99, 'assets/images/Fanta-Laranja.png', 3, 'Refrigerante de Laranja');
+
